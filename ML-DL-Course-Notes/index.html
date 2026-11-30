@@ -1404,7 +1404,7 @@ $$</p>
 <p>词向量中的距离只反映训练语料和目标函数形成的统计关系，可能继承语料偏见，不能直接视为可靠知识库。</p>
 <h3 id="Encoder–Decoder、Beam-Search-与评价"><a href="#Encoder–Decoder、Beam-Search-与评价" class="headerlink" title="Encoder–Decoder、Beam Search 与评价"></a>Encoder–Decoder、Beam Search 与评价</h3><p>Seq2Seq 使用编码器读取输入，再由解码器自回归生成输出：</p>
 <p>$$
-P(y\mid x)=\prod_{t=1}^{T_y}P\left(y_t\mid y_{<t},x\right)
+P(y\mid x)=\prod_{t=1}^{T_y}P\left(y_t\mid y_{\lt t},x\right)
 $$</p>
 <p>训练时常把真实的上一个词作为解码器输入（teacher forcing）；推理时只能使用模型自己生成的词，这种差异可能造成误差累积。</p>
 <p>贪心搜索每一步只选择当前概率最大的词，却不保证整个序列概率最大。Beam Search 同时保留 $B$ 个候选序列，并常用长度归一化避免偏好过短输出。增大 beam width 会增加搜索量，但不会必然提高任务质量。</p>
@@ -1428,7 +1428,7 @@ $$</p>
 
 <h3 id="从-RNN-Attention-到-Transformer"><a href="#从-RNN-Attention-到-Transformer" class="headerlink" title="从 RNN Attention 到 Transformer"></a>从 RNN Attention 到 Transformer</h3><p>Transformer 去掉循环状态，直接用 Self-Attention 建模任意位置之间的关系：</p>
 <p>$$
-\operatorname{Attention}(Q,K,V)=operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
 $$</p>
 <p>它能并行处理序列，并缩短远距离位置之间的信息路径；代价是标准注意力的时间和显存通常随序列长度平方增长。由于网络本身没有顺序递归，还需要位置编码表示次序。</p>
 <p>本节用于说明从 RNN、门控单元到 Attention 的演进。多头注意力、Transformer Block、视觉 Transformer 和 DETR 的结构详见<a href="/DL/#Transformer">深度学习概念笔记</a>。</p>
