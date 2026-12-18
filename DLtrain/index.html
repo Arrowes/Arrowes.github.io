@@ -38,7 +38,7 @@
 <meta property="og:image" content="https://pic4.zhimg.com/80/v2-ba9edb24f8cbf10ee77bacb7f10befa7_1440w.webp">
 <meta property="og:image" content="https://raw.githubusercontent.com/Arrowes/Blog/main/images/Yolo2.png">
 <meta property="article:published_time" content="2022-11-27T08:04:02.000Z">
-<meta property="article:modified_time" content="2026-11-25T09:57:56.135Z">
+<meta property="article:modified_time" content="2026-12-18T06:53:06.715Z">
 <meta property="article:author" content="Arrow">
 <meta property="article:tag" content="深度学习">
 <meta property="article:tag" content="python">
@@ -241,7 +241,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-11-25 17:57:56" itemprop="dateModified" datetime="2026-11-25T17:57:56+08:00">2026-11-25</time>
+                <time title="修改时间：2026-12-18 14:53:06" itemprop="dateModified" datetime="2026-12-18T14:53:06+08:00">2026-12-18</time>
               </span>
 
           
@@ -257,14 +257,14 @@
                 <i class="far fa-file-word"></i>
               </span>
                 <span class="post-meta-item-text">本文字数：</span>
-              <span>13k</span>
+              <span>15k</span>
             </span>
             <span class="post-meta-item" title="阅读时长">
               <span class="post-meta-item-icon">
                 <i class="far fa-clock"></i>
               </span>
                 <span class="post-meta-item-text">阅读时长 &asymp;</span>
-              <span>49 分钟</span>
+              <span>55 分钟</span>
             </span>
 
         </div>
@@ -696,7 +696,159 @@
 <h3 id="修改"><a href="#修改" class="headerlink" title="修改"></a>修改</h3><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">│</span><br><span class="line">├───configs</span><br><span class="line">│   └───FedPSD</span><br><span class="line">│           yolo.py</span><br><span class="line">│</span><br><span class="line">├───mmdet</span><br><span class="line">│   ├───datasets</span><br><span class="line">│   │   │   markingpoint.py</span><br><span class="line">│   │   │   __init__.py</span><br><span class="line">│   │   │</span><br><span class="line">│   │   └───pipelines   <span class="comment">#pipeline似乎可以复用，在配置文件里改？</span></span><br><span class="line">│   │       │   formating.py    </span><br><span class="line">│   │       │   loading.py  <span class="comment">#数据加载</span></span><br><span class="line">│   │       │   transforms.py   <span class="comment">#数据处理</span></span><br><span class="line">│   │       └───__init__.py</span><br><span class="line">│   │</span><br><span class="line">│   └───models</span><br><span class="line">│       ├───dense_heads</span><br><span class="line">│       │   │   psd_head.py</span><br><span class="line">│       │   └───__init__.py</span><br><span class="line">│       │</span><br><span class="line">│       └───detectors</span><br><span class="line">│           │   parking_slot_det.py</span><br><span class="line">│           └───__init__.py</span><br></pre></td></tr></table></figure>
 <p>在修改之后，需要重新编译mmdet,在根目录使用<br><code>python setup.py install</code> <code>pip install -v -e .</code>, 否则会报错</p>
 <hr>
-<h1 id="YOLO"><a href="#YOLO" class="headerlink" title="YOLO"></a>YOLO</h1><h2 id="YOLO环境配置"><a href="#YOLO环境配置" class="headerlink" title="YOLO环境配置"></a>YOLO环境配置</h2><p>详细使用见 <a href="https://wangyujie.space/Pytorch/">Anaconda，Pycharm，Jupyter，Pytorch</a></p>
+<h1 id="YOLO"><a href="#YOLO" class="headerlink" title="YOLO"></a>YOLO</h1><p><span id="yolo-versions"></span></p>
+<h2 id="YOLO-版本速查"><a href="#YOLO-版本速查" class="headerlink" title="YOLO 版本速查"></a>YOLO 版本速查</h2><p>YOLO 是由多个团队持续发展的实时检测模型家族。下面按公开版本梳理结构、训练和推理的代表性改进。版本号用来定位论文或实现，选用时还要核对仓库、模型配置及权重版本。经典 YOLO 的张量布局、样本分配和解码流程见 <a href="/DL/#dl-yolo">DL 笔记</a>。</p>
+<h3 id="经典版本与工程分支"><a href="#经典版本与工程分支" class="headerlink" title="经典版本与工程分支"></a>经典版本与工程分支</h3><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>主要 trick</th>
+<th>概述</th>
+<th>原始资料</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>YOLOv1</td>
+<td>网格预测；单网络直接回归框与类别；平方误差训练。</td>
+<td>将整张图的目标检测合并到一次前向，奠定单阶段 YOLO 的基本形式。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1506.02640">论文</a> · <a target="_blank" rel="noopener" href="https://pjreddie.com/darknet/yolov1/">Darknet</a></td>
+</tr>
+<tr>
+<td>YOLOv2</td>
+<td>BatchNorm；锚框尺寸聚类；约束中心偏移；多尺度训练。</td>
+<td>用数据聚类确定锚框尺寸，并让同一模型适应多种输入分辨率。YOLO9000 在相关架构上做检测与分类联合训练。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1612.08242">论文</a> · <a target="_blank" rel="noopener" href="https://pjreddie.com/darknet/yolo/">Darknet</a></td>
+</tr>
+<tr>
+<td>YOLOv3</td>
+<td>Darknet-53 残差骨干；三个尺度预测；独立 sigmoid 分类。</td>
+<td>通过多尺度特征预测不同大小的目标，是理解经典锚框式检测头和解码的好例子。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1804.02767">报告</a> · <a target="_blank" rel="noopener" href="https://pjreddie.com/darknet/yolo/">Darknet</a></td>
+</tr>
+<tr>
+<td>YOLOv4</td>
+<td>CSPDarknet53；SPP + PAN；Mosaic；CIoU。</td>
+<td>系统组合骨干、特征融合、数据增强与回归损失，在常规 GPU 上平衡精度和速度。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2004.10934">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/AlexeyAB/darknet">作者仓库</a></td>
+</tr>
+<tr>
+<td>YOLOv5（经典锚框版）</td>
+<td>C3、PAN 式融合；Mosaic、AutoAnchor；从 v6.0 起用 SPPF 替代 SPP，以卷积替代 Focus。</td>
+<td>Ultralytics 的独立 PyTorch 仓库整合了自定义数据训练、推理和导出。旧教程中的模型结构和参数名以对应 tag 为准。</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/ultralytics/yolov5">仓库</a> · <a target="_blank" rel="noopener" href="https://github.com/ultralytics/yolov5/releases/tag/v6.0">v6.0 发布记录</a></td>
+</tr>
+<tr>
+<td>YOLOX（独立分支）</td>
+<td>Anchor-free；分类与回归解耦头；SimOTA 动态分配；Mosaic、MixUp。</td>
+<td>旷视从 YOLOv3 等基线出发探索无锚框路线，也是原版 ByteTrack 的检测器来源。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2107.08430">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/Megvii-BaseDetection/YOLOX">仓库</a> · <a target="_blank" rel="noopener" href="https://github.com/FoundationVision/ByteTrack">ByteTrack</a></td>
+</tr>
+<tr>
+<td>YOLOv6</td>
+<td>EfficientRep &#x2F; Rep-PAN；结构重参数化；解耦检测头。v3.0 增加双向连接与锚框辅助训练。</td>
+<td>美团将网络、训练和部署一起优化。部分训练结构可折叠为更简单的推理结构，v3.0 的锚框辅助分支用于训练。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2209.02976">原论文</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2301.05586">v3.0 论文</a> · <a target="_blank" rel="noopener" href="https://github.com/meituan/YOLOv6">仓库</a></td>
+</tr>
+<tr>
+<td>YOLOv7</td>
+<td>E-ELAN；模型复合缩放；计划式重参数化；辅助头和由主头引导的标签分配。</td>
+<td>将特征聚合与训练技巧结合，辅助头在训练时提供监督。这是本文章节中两个驾驶员监控项目的基线。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2207.02696">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/WongKinYiu/yolov7">仓库</a></td>
+</tr>
+<tr>
+<td>YOLOv8</td>
+<td>C2f；无锚框解耦头；Task-Aligned 样本分配；CIoU + DFL 框回归。</td>
+<td>Ultralytics 在统一工具链中提供检测、分割、姿态等任务。检测头基于特征图位置预测框，默认检测流程仍使用 NMS。</td>
+<td><a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolov8/">模型文档</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/guides/yolo-architecture/">架构说明</a> · <a target="_blank" rel="noopener" href="https://github.com/ultralytics/ultralytics">仓库</a></td>
+</tr>
+</tbody></table>
+<h3 id="后续研究与已发布版本"><a href="#后续研究与已发布版本" class="headerlink" title="后续研究与已发布版本"></a>后续研究与已发布版本</h3><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>主要 trick</th>
+<th>概述</th>
+<th>原始资料</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>YOLOv9</td>
+<td>PGI（可编程梯度信息）；可逆辅助分支；GELAN（广义高效层聚合网络）。</td>
+<td>研究重点是改进梯度信息与特征聚合，辅助分支服务于训练。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2402.13616">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/WongKinYiu/yolov9">仓库</a></td>
+</tr>
+<tr>
+<td>YOLOv10</td>
+<td>一致双重分配；一对多与一对一训练分支；轻量分类头与解耦下采样。</td>
+<td>清华团队用一对多分支提供更多训练监督，用一对一分支输出推理结果，实现免 NMS 检测。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2405.14458">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/THU-MIG/yolov10">仓库</a></td>
+</tr>
+<tr>
+<td>YOLO11</td>
+<td>C3k2；C2PSA；分类分支使用深度可分离卷积。</td>
+<td>Ultralytics 在 YOLOv8 的无锚框路线基础上改进特征提取和分类头，适合延续现有 Ultralytics 多任务工作流。</td>
+<td><a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolo11/">模型文档</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/guides/yolo-architecture/">架构说明</a></td>
+</tr>
+<tr>
+<td>YOLOv12</td>
+<td>Area Attention；带残差的 R-ELAN；用 FlashAttention 等实现优化降低注意力开销。</td>
+<td>社区研究版本，以区域注意力建模上下文，适合对比注意力结构带来的精度、显存和延迟变化。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2502.12524">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/sunsmarterjie/yolov12">仓库</a></td>
+</tr>
+<tr>
+<td>YOLOv13</td>
+<td>HyperACE（自适应超图关联）；FullPAD（全流程特征聚合与分发）。</td>
+<td>社区研究版本，用超图建模多位置之间的高阶关联，作者已公开训练代码和权重。</td>
+<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.17733">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/iMoonLab/yolov13">仓库</a></td>
+</tr>
+<tr>
+<td>YOLO26</td>
+<td>可选的一对一免 NMS 推理；去除 DFL、直接回归框；ProgLoss、STAL 小目标分配；MuSGD。</td>
+<td>Ultralytics 目前最新已发布版本。检测头与导出图更简洁，可作为新项目测试端侧推理和端到端导出的候选。</td>
+<td><a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolo26/">模型文档</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/guides/yolo26-training-recipe/">训练配方</a></td>
+</tr>
+</tbody></table>
+<p>截至 2026-12-18，Ultralytics 将 YOLO27 列为预告，权重、代码与包支持尚未开放。社区曾以 YOLOv14 为名发布一篇研究跨成像域检测的预印本，arXiv 已标注撤回。发布状态可回查 <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/">Ultralytics 模型总览</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolo27/">YOLO27 预告</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2608.04720">YOLOv14 档案</a>。</p>
+<h3 id="各版本之间的联系"><a href="#各版本之间的联系" class="headerlink" title="各版本之间的联系"></a>各版本之间的联系</h3><ul>
+<li><strong>锚框与无锚框。</strong> v2、v3 和经典 v5 使用预设宽高的锚框。YOLOX、v8 与 YOLO11 代表无锚框路线，仍可在特征图网格位置预测边框。Ultralytics 的 YOLOv5u 是无锚框变体，读配置和迁移权重时要与独立仓库的经典 v5 区分。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2107.08430">YOLOX 论文</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolov5/">YOLOv5u 文档</a></li>
+<li><strong>架构与训练技巧各有沿用。</strong> v4 与 v7 的作者有重合，v7 和 v9 延续了层聚合思路，v9 进一步引入 GELAN 与 PGI。Ultralytics 的 v8、11、26 属于同一工具链，配置和权重仍需要按模型匹配。YOLOv12、v13 则分别探索区域注意力与超图特征融合。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2207.02696">YOLOv7</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2402.13616">YOLOv9</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/guides/yolo-architecture/">Ultralytics 架构说明</a></li>
+<li><strong>无锚框与免 NMS 是两个维度。</strong> 无锚框描述边框如何参数化。免 NMS 描述推理怎样产出最终检测结果。标准 v8 检测头使用无锚框预测和 NMS，v10 与 YOLO26 的一对一推理路径可免去 NMS。<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2405.14458">YOLOv10 论文</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolo26/">YOLO26 文档</a></li>
+</ul>
+<h3 id="实际使用与选型"><a href="#实际使用与选型" class="headerlink" title="实际使用与选型"></a>实际使用与选型</h3><p>公开资料可以确认各版本的教程、代码、权重和部署入口。下面按用途写选型，行业整体用量没有统一统计口径。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>常用入口与选择依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>串联经典检测原理</td>
+<td>用 v1–v3 理解单阶段检测、锚框与多尺度预测，再用 v4 理解如何组合网络、增强和损失。</td>
+</tr>
+<tr>
+<td>按旧教程复现或维护旧项目</td>
+<td>优先沿用项目锁定的模型和 tag。经典 YOLOv5 有完整的训练与导出脚本，YOLOv8 项目可沿用已有权重和训练配置来保持结果可比。</td>
+</tr>
+<tr>
+<td>改检测头、注意力或损失</td>
+<td>若已有 CEAM &#x2F; FEY 基线，继续用 v7 做消融，固定数据、输入尺寸和训练配方。关注小目标时，单独比较小目标 AP、各类召回和延迟。</td>
+</tr>
+<tr>
+<td>多目标跟踪</td>
+<td>复现原版 ByteTrack 时从 YOLOX 入手。已有 Ultralytics 工程可用相同视频评估检测器更换对跟踪指标和延迟的影响。</td>
+</tr>
+<tr>
+<td>新建 Ultralytics 工程或做端侧部署</td>
+<td>将 YOLO26 列为候选，已有 YOLO11 工程可保留作基线。对照目标设备的导出支持，实测预处理、模型推理和后处理合计延迟、峰值内存与任务指标。YOLOv6 可作为重参数化与量化方案的参考。</td>
+</tr>
+<tr>
+<td>做算法研究和复现对比</td>
+<td>看梯度与聚合选 v9，看免 NMS 设计选 v10，看区域注意力或超图融合选 v12 &#x2F; v13。分别以各作者的代码、训练配方和评测口径为基准。</td>
+</tr>
+</tbody></table>
+<p><a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/">Ultralytics 模型选型表</a> · <a target="_blank" rel="noopener" href="https://github.com/FoundationVision/ByteTrack">ByteTrack 原仓库</a> · <a target="_blank" rel="noopener" href="https://github.com/meituan/YOLOv6">YOLOv6 原仓库</a></p>
+<h2 id="YOLO环境配置"><a href="#YOLO环境配置" class="headerlink" title="YOLO环境配置"></a>YOLO环境配置</h2><p>详细使用见 <a href="https://wangyujie.space/Pytorch/">Anaconda，Pycharm，Jupyter，Pytorch</a></p>
 <p><strong>Windows环境配置</strong></p>
 <ol>
 <li><p>安装<a target="_blank" rel="noopener" href="https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe">miniconda</a>, <a target="_blank" rel="noopener" href="https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/?C=M&O=D">镜像源</a> （或<a target="_blank" rel="noopener" href="https://www.anaconda.com/"><strong>Anaconda</strong></a>，更大更全但没必要）<br>防止环境装在C盘占空间：修改user目录下.condarc文件里的默认地址，或执行<code>conda config --add D:\Anaconda3\envs </code>,然后<code>conda info</code> 检查envs directories<br>（若报错 The channel is not accessible or is invalid 运行<code>conda config --remove-key channels</code>）</p>
@@ -730,66 +882,26 @@
 </li>
 </ol>
 <p>如果requirements中有包实在安不上，手动装包：进<a target="_blank" rel="noopener" href="https://pypi.org/">网站</a>搜索包，下载.whl，在包所在位置激活环境运行<code>pip install [].whl</code>(包名中cp38代表python3.8版本)<br>vscode导入conda：当在VScode中打开某py文件时，左下角会出现Python, 点击可切换conda环境</p>
-<h2 id="YOLO资料与代码"><a href="#YOLO资料与代码" class="headerlink" title="YOLO资料与代码"></a>YOLO资料与代码</h2><table>
+<h2 id="YOLO资料与代码"><a href="#YOLO资料与代码" class="headerlink" title="YOLO资料与代码"></a>YOLO资料与代码</h2><h3 id="我的-YOLOv7-项目"><a href="#我的-YOLOv7-项目" class="headerlink" title="我的 YOLOv7 项目"></a>我的 YOLOv7 项目</h3><table>
 <thead>
 <tr>
-<th>Model</th>
-<th>Paper</th>
-<th>Code</th>
+<th>项目</th>
+<th>任务与改动</th>
+<th>资料</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>YOLOv1</td>
-<td><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1506.02640.pdf">You Only Look Once:Unified, Real-Time Object Detection</a></td>
-<td><a target="_blank" rel="noopener" href="https://pjreddie.com/darknet/yolov1/">Code</a></td>
-</tr>
-<tr>
-<td>YOLOv2</td>
-<td><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1612.08242.pdf">YOLO9000:Better, Faster, Stronger</a></td>
-<td><a target="_blank" rel="noopener" href="https://pjreddie.com/darknet/yolo/">Code</a></td>
-</tr>
-<tr>
-<td>YOLOv3</td>
-<td><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1804.02767.pdf">YOLOv3: An Incremental Improvement</a></td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ultralytics/yolov3">Code</a></td>
-</tr>
-<tr>
-<td>YOLOv4</td>
-<td><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2004.10934.pdf">YOLOv4: Optimal Speed and Accuracy of Object Detection</a></td>
-<td><a target="_blank" rel="noopener" href="https://github.com/Tianxiaomo/pytorch-YOLOv4">Code</a></td>
-</tr>
-<tr>
-<td>YOLOv5</td>
-<td>&#x2F;</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ultralytics/yolov5">Code</a></td>
-</tr>
-<tr>
-<td>YOLOv6</td>
-<td><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2209.02976.pdf">YOLOv6: A Single-Stage Object Detection Framework for Industrial Applications</a></td>
-<td><a target="_blank" rel="noopener" href="https://github.com/meituan/YOLOv6">Code</a></td>
-</tr>
-<tr>
-<td>YOLOv7</td>
-<td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2207.02696">YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors</a></td>
-<td><a target="_blank" rel="noopener" href="https://github.com/WongKinYiu/yolov7">Code</a></td>
-</tr>
-<tr>
-<td>YOLOv8</td>
-<td>&#x2F;</td>
-<td><a target="_blank" rel="noopener" href="https://github.com/ultralytics/ultralytics">Code</a></td>
-</tr>
-<tr>
 <td>CEAM-YOLOv7</td>
-<td><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/9980374/metrics">CEAM-YOLOv7:Improved YOLOv7 Based on Channel Expansion Attention Mechanism for Driver behavior detection</a></td>
-<td><a target="_blank" rel="noopener" href="https://github.com/Arrowes/CEAM-YOLOv7">Code</a></td>
+<td>面向驾驶员分心行为检测，使用 GAM 加强通道与空间信息交互。</td>
+<td><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/9980374">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/Arrowes/CEAM-YOLOv7">代码</a></td>
 </tr>
 <tr>
 <td>FEY-YOLOv7</td>
-<td><a target="_blank" rel="noopener" href="https://www.jstage.jst.go.jp/article/transinf/E106.D/11/E106.D_2023EDP7093/_article">A Driver Fatigue Detection Algorithm Based on Dynamic Tracking of Small Facial Targets Using YOLOv7</a></td>
-<td><a target="_blank" rel="noopener" href="https://github.com/Arrowes/FEY-YOLOv7">Code</a></td>
+<td>面向驾驶员疲劳识别，加入坐标注意力和高分辨率检测头，强化眼睛、嘴巴等小目标检测，并用 EIoU 做框回归。</td>
+<td><a target="_blank" rel="noopener" href="https://www.jstage.jst.go.jp/article/transinf/E106.D/11/E106.D_2023EDP7093/_article">论文</a> · <a target="_blank" rel="noopener" href="https://github.com/Arrowes/FEY-YOLOv7">代码</a></td>
 </tr>
 </tbody></table>
-<p>YOLOv1 - v5历程：<a target="_blank" rel="noopener" href="https://blog.csdn.net/wjinjie/article/details/107509243">从yolov1至yolov5的进阶之路</a><br>YOLOv3论文精读视频：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Vg411V7bJ/">同济子豪兄YOLOV3目标检测</a><br>YOLOv5知识精讲：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/172121380">Yolov5核心基础知识完整讲解</a>，<a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_38253797/article/details/119043919">YOLOV5-5.x 源码讲解</a><br>YOLOv7网络结构：<a target="_blank" rel="noopener" href="https://blog.csdn.net/athrunsunny/article/details/125951001">理解yolov7网络结构</a> ,<a target="_blank" rel="noopener" href="https://blog.csdn.net/u010899190/article/details/125883770">Yolov7 基础网络结构详解</a><br>全流程指导视频：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1tf4y1t7ru/">目标检测 YOLOv5 开源代码项目调试与讲解实战-土堆</a></p>
+<h3 id="学习资料"><a href="#学习资料" class="headerlink" title="学习资料"></a>学习资料</h3><p>YOLOv1 - v5历程：<a target="_blank" rel="noopener" href="https://blog.csdn.net/wjinjie/article/details/107509243">从yolov1至yolov5的进阶之路</a><br>YOLOv3论文精读视频：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Vg411V7bJ/">同济子豪兄YOLOV3目标检测</a><br>YOLOv5知识精讲：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/172121380">Yolov5核心基础知识完整讲解</a>，<a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_38253797/article/details/119043919">YOLOV5-5.x 源码讲解</a><br>YOLOv7网络结构：<a target="_blank" rel="noopener" href="https://blog.csdn.net/athrunsunny/article/details/125951001">理解yolov7网络结构</a> ,<a target="_blank" rel="noopener" href="https://blog.csdn.net/u010899190/article/details/125883770">Yolov7 基础网络结构详解</a><br>全流程指导视频：<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1tf4y1t7ru/">目标检测 YOLOv5 开源代码项目调试与讲解实战-土堆</a></p>
 <p>算法精品仓库：<a target="_blank" rel="noopener" href="https://github.com/bubbliiiing">Bubbliiiing</a>, <a target="_blank" rel="noopener" href="https://github.com/iscyy/yoloair">YOLO Air</a>，<a target="_blank" rel="noopener" href="https://github.com/iscyy/yoloair2">YOLO Air2</a>, <a target="_blank" rel="noopener" href="https://github.com/positive666/yolov5_research">yolov5_research</a></p>
 <p><a target="_blank" rel="noopener" href="https://github.com/Arrowes/DLpractice/tree/main/YOLO_note">YOLO_Note</a></p>
 <p><a target="_blank" rel="noopener" href="https://blog.csdn.net/Arrowes/article/details/121877601?spm=1001.2014.3001.5501">笔记：目标检测二十年综述Object Detection in 20 Years: A Survey中英对照翻译、重点标注及关键词翻译</a></p>
@@ -913,7 +1025,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%82%BC%E4%B8%B9%E7%BB%8F%E9%AA%8C"><span class="nav-number">1.</span> <span class="nav-text">炼丹经验</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#MTN%E5%A4%9A%E4%BB%BB%E5%8A%A1%E8%AE%AD%E7%BB%83"><span class="nav-number">1.1.</span> <span class="nav-text">MTN多任务训练</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%AB%AF%E5%88%B0%E7%AB%AF%E8%81%94%E5%90%88%E8%AE%AD%E7%BB%83%EF%BC%88%E8%81%94%E5%90%88-Backbone%EF%BC%89"><span class="nav-number">1.1.1.</span> <span class="nav-text">1.端到端联合训练（联合 Backbone）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%88%86%E5%88%AB%E8%AE%AD%E7%BB%83%E5%86%8D%E6%8B%BC%E6%8E%A5%EF%BC%88%E5%A4%9A%E9%98%B6%E6%AE%B5-%E7%83%AD%E5%90%AF%E5%8A%A8%EF%BC%89"><span class="nav-number">1.1.2.</span> <span class="nav-text">2. 分别训练再拼接（多阶段&#x2F;热启动）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%A1%88-A%EF%BC%9A%E9%A2%84%E8%AE%AD%E7%BB%83-%E5%BE%AE%E8%B0%83%E6%8B%BC%E6%8E%A5%EF%BC%88%E6%9C%80%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="nav-number">1.1.2.1.</span> <span class="nav-text">方案 A：预训练 + 微调拼接（最推荐）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%A1%88-B%EF%BC%9A%E5%BC%95%E5%85%A5-Adapter-%E4%BB%BB%E5%8A%A1%E7%A7%81%E6%9C%89-Neck%EF%BC%88%E4%B8%8D%E6%94%B9%E5%8F%98%E5%8E%9F%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">1.1.2.2.</span> <span class="nav-text">方案 B：引入 Adapter &#x2F; 任务私有 Neck（不改变原模型）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GradNorm"><span class="nav-number">1.1.3.</span> <span class="nav-text">GradNorm</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Uncertainty-Loss"><span class="nav-number">1.1.4.</span> <span class="nav-text">Uncertainty Loss</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E5%8A%A8%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83%EF%BC%9Aautocast%E3%80%81GradScaler-%E4%B8%8E-AmpOptimWrapper"><span class="nav-number">1.2.</span> <span class="nav-text">自动混合精度训练：autocast、GradScaler 与 AmpOptimWrapper</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#autocast%EF%BC%9A%E8%87%AA%E5%8A%A8%E9%80%89%E6%8B%A9%E8%BF%90%E7%AE%97%E7%B2%BE%E5%BA%A6%EF%BC%8Closs-%E4%B9%9F%E9%80%82%E7%94%A8"><span class="nav-number">1.2.1.</span> <span class="nav-text">autocast：自动选择运算精度，loss 也适用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GradScaler%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E6%94%BE%E5%A4%A7-loss%EF%BC%8C%E5%86%8D%E8%BF%98%E5%8E%9F%E6%A2%AF%E5%BA%A6"><span class="nav-number">1.2.2.</span> <span class="nav-text">GradScaler：为什么先放大 loss，再还原梯度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PyTorch-%E5%B8%B8%E7%94%A8%E8%AE%AD%E7%BB%83%E5%86%99%E6%B3%95"><span class="nav-number">1.2.3.</span> <span class="nav-text">PyTorch 常用训练写法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#MMEngine%EF%BC%9A%E4%BD%BF%E7%94%A8-AmpOptimWrapper"><span class="nav-number">1.2.4.</span> <span class="nav-text">MMEngine：使用 AmpOptimWrapper</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D%E5%92%8C%E5%81%8F%E7%BD%AE%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="nav-number">1.3.</span> <span class="nav-text">模型权重和偏置初始化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%90%E8%97%8F%E5%B1%82%E6%9D%83%E9%87%8D%EF%BC%9AKaiming-He-%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="nav-number">1.3.1.</span> <span class="nav-text">隐藏层权重：Kaiming (He) 初始化</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BE%93%E5%87%BA%E5%B1%82%E5%81%8F%E7%BD%AE%EF%BC%9A%E7%A8%80%E7%96%8F%E7%B1%BB%E5%85%88%E9%AA%8C%E5%81%8F%E7%BD%AE-Prior-Bias"><span class="nav-number">1.3.2.</span> <span class="nav-text">输出层偏置：稀疏类先验偏置 (Prior Bias)</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B"><span class="nav-number">1.4.</span> <span class="nav-text">小目标检测</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ImageNet-%E9%A2%84%E8%AE%AD%E7%BB%83"><span class="nav-number">1.5.</span> <span class="nav-text">ImageNet 预训练</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B6%E4%BB%96"><span class="nav-number">1.6.</span> <span class="nav-text">其他</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE"><span class="nav-number">2.</span> <span class="nav-text">数据</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="nav-number">2.1.</span> <span class="nav-text">数据集</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#CVAT"><span class="nav-number">2.1.1.</span> <span class="nav-text">CVAT</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#webdataset"><span class="nav-number">2.1.2.</span> <span class="nav-text">webdataset</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B6%E4%BB%96-1"><span class="nav-number">2.1.3.</span> <span class="nav-text">其他</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#MMDetection"><span class="nav-number">3.</span> <span class="nav-text">MMDetection</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA"><span class="nav-number">3.1.</span> <span class="nav-text">基本概念和环境搭建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Registry%E6%B3%A8%E5%86%8C%E6%9C%BA%E5%88%B6"><span class="nav-number">3.2.</span> <span class="nav-text">Registry注册机制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Hook%E6%9C%BA%E5%88%B6"><span class="nav-number">3.3.</span> <span class="nav-text">Hook机制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%97%E6%B3%95%E5%AE%9E%E7%8E%B0%E6%B5%81%E7%A8%8B"><span class="nav-number">3.4.</span> <span class="nav-text">算法实现流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86-1"><span class="nav-number">3.4.1.</span> <span class="nav-text">数据集</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E5%86%8C%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.4.2.</span> <span class="nav-text">注册模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">3.4.3.</span> <span class="nav-text">配置文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%AD%E7%BB%83%E5%92%8C%E6%B5%8B%E8%AF%95"><span class="nav-number">3.4.4.</span> <span class="nav-text">训练和测试</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#notes"><span class="nav-number">3.5.</span> <span class="nav-text">notes</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Head%E6%B5%81%E7%A8%8B"><span class="nav-number">3.5.1.</span> <span class="nav-text">Head流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9"><span class="nav-number">3.5.2.</span> <span class="nav-text">修改</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#YOLO"><span class="nav-number">4.</span> <span class="nav-text">YOLO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#YOLO%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE"><span class="nav-number">4.1.</span> <span class="nav-text">YOLO环境配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#YOLO%E8%B5%84%E6%96%99%E4%B8%8E%E4%BB%A3%E7%A0%81"><span class="nav-number">4.2.</span> <span class="nav-text">YOLO资料与代码</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Ideas"><span class="nav-number">4.3.</span> <span class="nav-text">Ideas</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BD%91%E7%BB%9C%E7%BB%93%E6%9E%84"><span class="nav-number">4.3.1.</span> <span class="nav-text">网络结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%A8%A1%E5%9D%97"><span class="nav-number">4.3.2.</span> <span class="nav-text">注意力模块</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0-activations-py"><span class="nav-number">4.3.3.</span> <span class="nav-text">激活函数 activations.py</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Loss-Function"><span class="nav-number">4.3.4.</span> <span class="nav-text">Loss Function</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE%EF%BC%88YOLOv5%EF%BC%89"><span class="nav-number">4.3.5.</span> <span class="nav-text">参数配置（YOLOv5）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B6%E4%BB%96-2"><span class="nav-number">4.3.6.</span> <span class="nav-text">其他</span></a></li></ol></li></ol></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%82%BC%E4%B8%B9%E7%BB%8F%E9%AA%8C"><span class="nav-number">1.</span> <span class="nav-text">炼丹经验</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#MTN%E5%A4%9A%E4%BB%BB%E5%8A%A1%E8%AE%AD%E7%BB%83"><span class="nav-number">1.1.</span> <span class="nav-text">MTN多任务训练</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%AB%AF%E5%88%B0%E7%AB%AF%E8%81%94%E5%90%88%E8%AE%AD%E7%BB%83%EF%BC%88%E8%81%94%E5%90%88-Backbone%EF%BC%89"><span class="nav-number">1.1.1.</span> <span class="nav-text">1.端到端联合训练（联合 Backbone）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%88%86%E5%88%AB%E8%AE%AD%E7%BB%83%E5%86%8D%E6%8B%BC%E6%8E%A5%EF%BC%88%E5%A4%9A%E9%98%B6%E6%AE%B5-%E7%83%AD%E5%90%AF%E5%8A%A8%EF%BC%89"><span class="nav-number">1.1.2.</span> <span class="nav-text">2. 分别训练再拼接（多阶段&#x2F;热启动）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%A1%88-A%EF%BC%9A%E9%A2%84%E8%AE%AD%E7%BB%83-%E5%BE%AE%E8%B0%83%E6%8B%BC%E6%8E%A5%EF%BC%88%E6%9C%80%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="nav-number">1.1.2.1.</span> <span class="nav-text">方案 A：预训练 + 微调拼接（最推荐）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%A1%88-B%EF%BC%9A%E5%BC%95%E5%85%A5-Adapter-%E4%BB%BB%E5%8A%A1%E7%A7%81%E6%9C%89-Neck%EF%BC%88%E4%B8%8D%E6%94%B9%E5%8F%98%E5%8E%9F%E6%A8%A1%E5%9E%8B%EF%BC%89"><span class="nav-number">1.1.2.2.</span> <span class="nav-text">方案 B：引入 Adapter &#x2F; 任务私有 Neck（不改变原模型）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GradNorm"><span class="nav-number">1.1.3.</span> <span class="nav-text">GradNorm</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Uncertainty-Loss"><span class="nav-number">1.1.4.</span> <span class="nav-text">Uncertainty Loss</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E5%8A%A8%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83%EF%BC%9Aautocast%E3%80%81GradScaler-%E4%B8%8E-AmpOptimWrapper"><span class="nav-number">1.2.</span> <span class="nav-text">自动混合精度训练：autocast、GradScaler 与 AmpOptimWrapper</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#autocast%EF%BC%9A%E8%87%AA%E5%8A%A8%E9%80%89%E6%8B%A9%E8%BF%90%E7%AE%97%E7%B2%BE%E5%BA%A6%EF%BC%8Closs-%E4%B9%9F%E9%80%82%E7%94%A8"><span class="nav-number">1.2.1.</span> <span class="nav-text">autocast：自动选择运算精度，loss 也适用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#GradScaler%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E6%94%BE%E5%A4%A7-loss%EF%BC%8C%E5%86%8D%E8%BF%98%E5%8E%9F%E6%A2%AF%E5%BA%A6"><span class="nav-number">1.2.2.</span> <span class="nav-text">GradScaler：为什么先放大 loss，再还原梯度</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PyTorch-%E5%B8%B8%E7%94%A8%E8%AE%AD%E7%BB%83%E5%86%99%E6%B3%95"><span class="nav-number">1.2.3.</span> <span class="nav-text">PyTorch 常用训练写法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#MMEngine%EF%BC%9A%E4%BD%BF%E7%94%A8-AmpOptimWrapper"><span class="nav-number">1.2.4.</span> <span class="nav-text">MMEngine：使用 AmpOptimWrapper</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D%E5%92%8C%E5%81%8F%E7%BD%AE%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="nav-number">1.3.</span> <span class="nav-text">模型权重和偏置初始化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%90%E8%97%8F%E5%B1%82%E6%9D%83%E9%87%8D%EF%BC%9AKaiming-He-%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="nav-number">1.3.1.</span> <span class="nav-text">隐藏层权重：Kaiming (He) 初始化</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BE%93%E5%87%BA%E5%B1%82%E5%81%8F%E7%BD%AE%EF%BC%9A%E7%A8%80%E7%96%8F%E7%B1%BB%E5%85%88%E9%AA%8C%E5%81%8F%E7%BD%AE-Prior-Bias"><span class="nav-number">1.3.2.</span> <span class="nav-text">输出层偏置：稀疏类先验偏置 (Prior Bias)</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8F%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B"><span class="nav-number">1.4.</span> <span class="nav-text">小目标检测</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ImageNet-%E9%A2%84%E8%AE%AD%E7%BB%83"><span class="nav-number">1.5.</span> <span class="nav-text">ImageNet 预训练</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B6%E4%BB%96"><span class="nav-number">1.6.</span> <span class="nav-text">其他</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE"><span class="nav-number">2.</span> <span class="nav-text">数据</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="nav-number">2.1.</span> <span class="nav-text">数据集</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#CVAT"><span class="nav-number">2.1.1.</span> <span class="nav-text">CVAT</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#webdataset"><span class="nav-number">2.1.2.</span> <span class="nav-text">webdataset</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B6%E4%BB%96-1"><span class="nav-number">2.1.3.</span> <span class="nav-text">其他</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#MMDetection"><span class="nav-number">3.</span> <span class="nav-text">MMDetection</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA"><span class="nav-number">3.1.</span> <span class="nav-text">基本概念和环境搭建</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Registry%E6%B3%A8%E5%86%8C%E6%9C%BA%E5%88%B6"><span class="nav-number">3.2.</span> <span class="nav-text">Registry注册机制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Hook%E6%9C%BA%E5%88%B6"><span class="nav-number">3.3.</span> <span class="nav-text">Hook机制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AE%97%E6%B3%95%E5%AE%9E%E7%8E%B0%E6%B5%81%E7%A8%8B"><span class="nav-number">3.4.</span> <span class="nav-text">算法实现流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E9%9B%86-1"><span class="nav-number">3.4.1.</span> <span class="nav-text">数据集</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E5%86%8C%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.4.2.</span> <span class="nav-text">注册模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">3.4.3.</span> <span class="nav-text">配置文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%AD%E7%BB%83%E5%92%8C%E6%B5%8B%E8%AF%95"><span class="nav-number">3.4.4.</span> <span class="nav-text">训练和测试</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#notes"><span class="nav-number">3.5.</span> <span class="nav-text">notes</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Head%E6%B5%81%E7%A8%8B"><span class="nav-number">3.5.1.</span> <span class="nav-text">Head流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9"><span class="nav-number">3.5.2.</span> <span class="nav-text">修改</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#YOLO"><span class="nav-number">4.</span> <span class="nav-text">YOLO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#YOLO-%E7%89%88%E6%9C%AC%E9%80%9F%E6%9F%A5"><span class="nav-number">4.1.</span> <span class="nav-text">YOLO 版本速查</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%8F%E5%85%B8%E7%89%88%E6%9C%AC%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%88%86%E6%94%AF"><span class="nav-number">4.1.1.</span> <span class="nav-text">经典版本与工程分支</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%B7%B2%E5%8F%91%E5%B8%83%E7%89%88%E6%9C%AC"><span class="nav-number">4.1.2.</span> <span class="nav-text">后续研究与已发布版本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%84%E7%89%88%E6%9C%AC%E4%B9%8B%E9%97%B4%E7%9A%84%E8%81%94%E7%B3%BB"><span class="nav-number">4.1.3.</span> <span class="nav-text">各版本之间的联系</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E9%99%85%E4%BD%BF%E7%94%A8%E4%B8%8E%E9%80%89%E5%9E%8B"><span class="nav-number">4.1.4.</span> <span class="nav-text">实际使用与选型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#YOLO%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE"><span class="nav-number">4.2.</span> <span class="nav-text">YOLO环境配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#YOLO%E8%B5%84%E6%96%99%E4%B8%8E%E4%BB%A3%E7%A0%81"><span class="nav-number">4.3.</span> <span class="nav-text">YOLO资料与代码</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%88%91%E7%9A%84-YOLOv7-%E9%A1%B9%E7%9B%AE"><span class="nav-number">4.3.1.</span> <span class="nav-text">我的 YOLOv7 项目</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99"><span class="nav-number">4.3.2.</span> <span class="nav-text">学习资料</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Ideas"><span class="nav-number">4.4.</span> <span class="nav-text">Ideas</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BD%91%E7%BB%9C%E7%BB%93%E6%9E%84"><span class="nav-number">4.4.1.</span> <span class="nav-text">网络结构</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%A8%A1%E5%9D%97"><span class="nav-number">4.4.2.</span> <span class="nav-text">注意力模块</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0-activations-py"><span class="nav-number">4.4.3.</span> <span class="nav-text">激活函数 activations.py</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Loss-Function"><span class="nav-number">4.4.4.</span> <span class="nav-text">Loss Function</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE%EF%BC%88YOLOv5%EF%BC%89"><span class="nav-number">4.4.5.</span> <span class="nav-text">参数配置（YOLOv5）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B6%E4%BB%96-2"><span class="nav-number">4.4.6.</span> <span class="nav-text">其他</span></a></li></ol></li></ol></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -1092,13 +1204,13 @@
       <i class="fa fa-chart-area"></i>
     </span>
       <span class="post-meta-item-text">站点总字数：</span>
-    <span title="站点总字数">186k</span>
+    <span title="站点总字数">189k</span>
     <span class="post-meta-divider">|</span>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
       <span class="post-meta-item-text">站点阅读时长 &asymp;</span>
-    <span title="站点阅读时长">11:17</span>
+    <span title="站点阅读时长">11:28</span>
 </div>
 
 <div>
